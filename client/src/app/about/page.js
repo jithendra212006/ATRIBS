@@ -1,7 +1,11 @@
 import Navbar from "@/components/home/Navbar";
 import AboutHero from "@/components/about/AboutHero";
 import AtribsStoryBook from "@/components/Story/AtribsStoryBook";
-import AtribsBento from "@/components/about/AtribsBento";
+import AboutTeam from "@/components/about/AboutTeam";
+import Footer from "@/components/home/Footer";
+import WhatWeDo from "@/components/about/WhatWeDo";
+import AtribsMeaning from "@/components/about/AtribsMeaning";
+import WhoWeAre from "@/components/about/WhoWeAre";
 
 export default function AboutPage() {
   return (
@@ -9,7 +13,11 @@ export default function AboutPage() {
       <Navbar />
       <AboutHero />
       <AtribsStoryBook />
-      {/* <AtribsBento /> */}
+      <AtribsMeaning />
+      <WhatWeDo />
+      <WhoWeAre />
+      <AboutTeam />
+      <Footer />
     </main>
   );
 }

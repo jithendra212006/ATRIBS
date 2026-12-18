@@ -1,14 +1,13 @@
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
-
+import { Poppins, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import AtribsLoader from "@/components/AtribsLoader";
+import FirstVisitLoader from "@/components/FirstVisitLoader";
 
-const jakarta = Plus_Jakarta_Sans({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["500", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-poppins",
 });
 
 const playfair = Playfair_Display({
@@ -25,12 +24,12 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${playfair.variable}`}>
-      <body className="bg-black text-white antialiased">
-        {/* Global Atribs opening animation */}
-        <AtribsLoader />
-
-        {/* Main website */}
+    <html lang="en" className={`${poppins.variable} ${playfair.variable}`}>
+      <body
+        className="bg-black text-white antialiased selection:bg-neutral-800 selection:text-white"
+        style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+      >
+        <FirstVisitLoader />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

@@ -1,586 +1,178 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, ArrowUp, Mail, MapPin } from "lucide-react";
-import { FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { Mail } from "lucide-react";
+import { FaLinkedinIn } from "react-icons/fa";
 
-export default function Footer() {
+export default function LightRedMeshFooter() {
+  const currentYear = new Date().getFullYear();
+
   return (
-    <footer className="relative overflow-hidden bg-[#F3F2EF] text-[#111111]">
-      {/* =====================================================
-          TOP FOOTER
-      ===================================================== */}
-
-      <div className="px-4 pt-4 sm:px-6 lg:px-8">
-        <motion.section
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{
-            duration: 0.8,
-            ease: [0.16, 1, 0.3, 1],
+    <footer className="w-full font-sans bg-white">
+      <div className="relative w-full rounded-t-[2.5rem] sm:rounded-t-[3.5rem] overflow-hidden bg-[#8b0a10] flex flex-col px-8 py-16 sm:px-16 sm:py-20 shadow-[0_-10px_40px_rgba(223,32,39,0.15)] min-h-[700px]">
+        <div className="absolute top-0 left-0 w-[600px] md:w-[800px] h-[600px] md:h-[800px] bg-[#ff4d4d] rounded-full blur-[120px] md:blur-[160px] opacity-[0.85] pointer-events-none transform -translate-x-1/4 -translate-y-1/4 z-0" />
+        <div className="absolute bottom-0 left-0 w-[500px] md:w-[700px] h-[500px] md:h-[700px] bg-[#ffcccc] rounded-full blur-[100px] md:blur-[150px] opacity-[0.4] pointer-events-none transform -translate-x-1/3 translate-y-1/4 z-0" />
+        <div className="absolute top-1/2 right-0 w-[800px] md:w-[1200px] h-[800px] md:h-[1200px] bg-[#330002] rounded-full blur-[100px] md:blur-[150px] opacity-[0.9] pointer-events-none transform translate-x-1/4 -translate-y-1/2 z-0" />
+        <div
+          className="absolute inset-0 opacity-[0.05] pointer-events-none mix-blend-overlay z-0"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
           }}
-          className="
-            relative
-            mx-auto
-            max-w-[1500px]
-            overflow-hidden
-            rounded-[30px]
-            bg-[#111111]
-          "
-        >
-          {/* =================================================
-              RED ARCHITECTURAL SHAPE
-          ================================================== */}
+        />
 
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -right-[120px]
-              -top-[160px]
-              h-[440px]
-              w-[440px]
-              rounded-full
-              bg-[#C9282D]
-              sm:-right-[150px]
-              sm:-top-[190px]
-              sm:h-[520px]
-              sm:w-[520px]
-            "
-          />
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              -right-[40px]
-              top-[40px]
-              h-[170px]
-              w-[170px]
-              rounded-full
-              border
-              border-white/15
-            "
-          />
-
-          <div
-            className="
-              pointer-events-none
-              absolute
-              right-[35px]
-              top-[115px]
-              h-[90px]
-              w-[90px]
-              rounded-full
-              border
-              border-white/15
-            "
-          />
-
-          {/* =================================================
-              CONTENT
-          ================================================== */}
-
-          <div
-            className="
-              relative
-              z-10
-              grid
-              min-h-[500px]
-              lg:grid-cols-[1.15fr_0.85fr]
-            "
+        {/* =========================================================
+            TOP SECTION (HEADLINE & CTA)
+        ========================================================= */}
+        <div className="relative z-10 flex flex-col items-start w-full mb-auto mt-4">
+          <h2 className="text-4xl sm:text-5xl md:text-[3.5rem] font-medium text-white tracking-tight leading-[1.1] mb-8">
+            Ready to engineer <br className="hidden sm:block" />
+            your future?
+          </h2>
+          <Link
+            href="/#contact"
+            className="inline-flex items-center justify-center bg-white text-[#df2027] font-bold text-sm px-8 py-3.5 rounded-xl hover:bg-neutral-100 transition-colors shadow-lg shadow-black/10"
           >
-            {/* =================================================
-                LEFT — CTA
-            ================================================== */}
+            Contact us
+          </Link>
+        </div>
 
-            <div
-              className="
-                flex
-                flex-col
-                justify-between
-                p-8
-                sm:p-12
-                lg:p-16
-              "
-            >
-              {/* LOGO */}
-
-              <Link href="/" className="inline-flex w-fit items-center">
-                <img
-                  src="/logo.png"
-                  alt="Atribs"
-                  className="h-25 w-auto object-contain"
-                />
-              </Link>
-
-              {/* MAIN CTA */}
-
-              <div className="mt-20 max-w-[650px] lg:mt-25">
-                <p
-                  className="
-                    mb-5
-                    text-[10px]
-                    font-medium
-                    uppercase
-                    tracking-[0.28em]
-                    text-white/40
-                  "
-                >
-                  Atribs Digital Systems
-                </p>
-
-                <h2
-                  className="
-                    max-w-[650px]
-                    text-4xl
-                    font-medium
-                    leading-[0.98]
-                    tracking-[-0.055em]
-                    text-white
-                    sm:text-5xl
-                    lg:text-6xl
-                    xl:text-7xl
-                  "
-                >
-                  Let's build
-                  <br />
-                  what matters.
-                </h2>
-
-                <p
-                  className="
-                    mt-6
-                    max-w-[470px]
-                    text-sm
-                    leading-6
-                    text-white/50
-                  "
-                >
-                  Intelligent digital systems designed to help businesses move
-                  faster, work smarter and grow with confidence.
-                </p>
-
-                {/* CTA */}
-
-                <Link
-                  href="/#contact"
-                  className="
-                    group
-                    mt-8
-                    inline-flex
-                    items-center
-                    gap-3
-                    rounded-full
-                    bg-white
-                    px-5
-                    py-3
-                    text-sm
-                    font-medium
-                    text-[#111111]
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                  "
-                >
-                  Start a conversation
-                  <span
-                    className="
-                      flex
-                      h-6
-                      w-6
-                      items-center
-                      justify-center
-                      rounded-full
-                      bg-[#C9282D]
-                      text-white
-                      transition-transform
-                      duration-300
-                      group-hover:rotate-45
-                    "
-                  >
-                    <ArrowUpRight size={13} />
-                  </span>
-                </Link>
-              </div>
-
-              {/* LOCATION */}
-
-              <div
-                className="
-                  mt-20
-                  flex
-                  flex-wrap
-                  items-center
-                  gap-x-6
-                  gap-y-3
-                  text-[10px]
-                  uppercase
-                  tracking-[0.18em]
-                  text-white/35
-                  lg:mt-12
-                "
+        {/* =========================================================
+            BOTTOM SECTION (NEWSLETTER & LINKS)
+        ========================================================= */}
+        <div className="relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mt-24 lg:mt-32">
+          <div className="lg:col-span-5 flex flex-col gap-3">
+            <h4 className="text-white font-semibold text-sm mb-1">
+              Newsletter
+            </h4>
+            <p className="text-white/80 text-sm leading-relaxed mb-4 lg:pr-12">
+              We&apos;d love to share our technology insights and enterprise
+              solutions with you in our monthly newsletter.
+            </p>
+            <form className="flex flex-col sm:flex-row gap-3">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                required
+                className="bg-white/10 border border-white/20 rounded-xl px-5 py-3 text-sm text-white placeholder:text-white/60 focus:outline-none focus:bg-white/20 transition-colors w-full sm:max-w-[260px]"
+              />
+              <button
+                type="submit"
+                className="bg-white/20 border border-white/10 rounded-xl px-7 py-3 text-sm font-medium text-white hover:bg-white/30 transition-colors w-full sm:w-auto"
               >
-                <span className="flex items-center gap-2">
-                  <MapPin size={12} />
-                  Chennai · India
-                </span>
+                Subscribe
+              </button>
+            </form>
+          </div>
 
-                <span className="h-px w-6 bg-white/15" />
-
-                <span>Digital Systems</span>
-              </div>
+          <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-12 lg:pl-8">
+            <div className="flex flex-col gap-4">
+              <h4 className="text-white font-semibold text-sm mb-2">Company</h4>
+              <Link
+                href="/#about"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                About Us
+              </Link>
+              <Link
+                href="/#technology"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Technology
+              </Link>
+              <Link
+                href="/#work"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Our Work
+              </Link>
+              <Link
+                href="/#careers"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Careers
+              </Link>
             </div>
 
-            {/* =================================================
-                RIGHT — NAVIGATION
-            ================================================== */}
-
-            <div
-              className="
-                relative
-                flex
-                flex-col
-                justify-between
-                border-t
-                border-white/10
-                p-8
-                sm:p-12
-                lg:border-l
-                lg:border-t-0
-                lg:p-16
-              "
-            >
-              {/* RED CIRCLE DETAIL */}
-
-              <div
-                className="
-                  absolute
-                  right-8
-                  top-8
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-[#C9282D]
-                  sm:right-12
-                  sm:top-12
-                  lg:right-16
-                  lg:top-16
-                "
+            <div className="flex flex-col gap-4">
+              <h4 className="text-white font-semibold text-sm mb-2">
+                Capabilities
+              </h4>
+              <Link
+                href="/services/government"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
               >
-                <ArrowUpRight size={18} className="text-white" />
-              </div>
+                Government
+              </Link>
+              <Link
+                href="/services/fintech"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Fintech
+              </Link>
+              <Link
+                href="/services/industrial"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Industrial 4.0
+              </Link>
+              <Link
+                href="/services/enterprise"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Enterprise
+              </Link>
+            </div>
 
-              {/* NAVIGATION */}
-
-              <div className="pt-20 lg:pt-0">
-                <p
-                  className="
-                    mb-7
-                    text-[10px]
-                    font-medium
-                    uppercase
-                    tracking-[0.25em]
-                    text-white/35
-                  "
-                >
-                  Explore
-                </p>
-
-                <nav className="flex flex-col">
-                  <FooterLink number="01" label="About" href="/#about" />
-
-                  <FooterLink number="02" label="Services" href="/#services" />
-
-                  <FooterLink
-                    number="03"
-                    label="Technology"
-                    href="/#technology"
-                  />
-
-                  <FooterLink number="04" label="Work" href="/#work" />
-
-                  <FooterLink number="05" label="Careers" href="/#careers" />
-                </nav>
-              </div>
-
-              {/* CONTACT */}
-
-              <div className="mt-16">
-                <p
-                  className="
-                    mb-4
-                    text-[10px]
-                    font-medium
-                    uppercase
-                    tracking-[0.25em]
-                    text-white/35
-                  "
-                >
-                  Get in touch
-                </p>
-
+            <div className="flex flex-col gap-4">
+              <h4 className="text-white font-semibold text-sm mb-2">Connect</h4>
+              <Link
+                href="/#contact"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Contact Us
+              </Link>
+              <a
+                href="mailto:info@atribs.com"
+                className="text-white/70 text-sm hover:text-white transition-colors w-fit"
+              >
+                Support
+              </a>
+              <div className="flex items-center gap-3 pt-2">
                 <a
                   href="mailto:info@atribs.com"
-                  className="
-                    group
-                    flex
-                    w-fit
-                    items-center
-                    gap-2
-                    text-sm
-                    text-white
-                  "
+                  aria-label="Mail"
+                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-[#df2027] hover:bg-white transition-colors"
                 >
-                  <Mail size={14} className="text-[#C9282D]" />
-
-                  <span className="border-b border-white/20 pb-1 transition-colors group-hover:border-white">
-                    info@atribs.com
-                  </span>
+                  <Mail size={15} />
+                </a>
+                <a
+                  href="#"
+                  aria-label="LinkedIn"
+                  className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center text-white hover:text-[#df2027] hover:bg-white transition-colors"
+                >
+                  <FaLinkedinIn size={15} />
                 </a>
               </div>
             </div>
           </div>
-        </motion.section>
-      </div>
+        </div>
 
-      {/* =====================================================
-          BOTTOM INFORMATION
-      ===================================================== */}
+        {/* =========================================================
+            COPYRIGHT
+        ========================================================= */}
+        <div className="relative z-10 w-full flex justify-center mt-12 mb-4 lg:mb-0">
+          <p className="text-white/50 text-xs font-medium tracking-wide">
+            © {currentYear} Atribs.
+          </p>
+        </div>
 
-      <div className="px-4 pb-5 pt-4 sm:px-6 lg:px-8">
-        <div
-          className="
-            mx-auto
-            flex
-            max-w-[1500px]
-            flex-col
-            gap-5
-            rounded-[24px]
-            border
-            border-black/[0.07]
-            bg-white
-            px-6
-            py-5
-            sm:px-8
-            lg:flex-row
-            lg:items-center
-            lg:justify-between
-          "
-        >
-          {/* LEFT */}
-
-          <div
-            className="
-              flex
-              flex-wrap
-              items-center
-              gap-x-5
-              gap-y-2
-              text-[10px]
-              uppercase
-              tracking-[0.16em]
-              text-black/40
-            "
-          >
-            <span>© 2026 Atribs</span>
-
-            <span className="hidden h-3 w-px bg-black/10 sm:block" />
-
-            <span>All rights reserved</span>
-          </div>
-
-          {/* CENTER */}
-
-          <div
-            className="
-              flex
-              items-center
-              gap-2
-            "
-          >
-            <SocialButton href="#" label="Instagram">
-              <FaInstagram size={13} />
-            </SocialButton>
-
-            <SocialButton href="#" label="LinkedIn">
-              <FaLinkedinIn size={13} />
-            </SocialButton>
-          </div>
-
-          {/* RIGHT */}
-
-          <div className="flex items-center gap-5">
-            <Link
-              href="/privacy"
-              className="
-                text-[10px]
-                text-black/40
-                transition-colors
-                hover:text-black
-              "
-            >
-              Privacy
-            </Link>
-
-            <Link
-              href="/terms"
-              className="
-                text-[10px]
-                text-black/40
-                transition-colors
-                hover:text-black
-              "
-            >
-              Terms
-            </Link>
-
-            <button
-              type="button"
-              onClick={() =>
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                })
-              }
-              className="
-                group
-                flex
-                items-center
-                gap-2
-                text-[10px]
-                text-black/50
-                transition-colors
-                hover:text-black
-              "
-            >
-              Back to top
-              <span
-                className="
-                  flex
-                  h-7
-                  w-7
-                  items-center
-                  justify-center
-                  rounded-full
-                  border
-                  border-black/10
-                  transition-all
-                  duration-300
-                  group-hover:border-black
-                  group-hover:bg-black
-                  group-hover:text-white
-                "
-              >
-                <ArrowUp size={11} />
-              </span>
-            </button>
-          </div>
+        {/* =========================================================
+            MASSIVE WATERMARK TEXT (INCREASED VISIBILITY)
+        ========================================================= */}
+        <div className="absolute bottom-0 left-0 right-0 flex justify-center pointer-events-none select-none z-0">
+          <span className="text-[25vw] font-black text-white/10 leading-[0.75] tracking-tighter">
+            ATRIBS
+          </span>
         </div>
       </div>
     </footer>
-  );
-}
-
-/* =========================================================
-   NAV LINK
-========================================================= */
-
-function FooterLink({ number, label, href }) {
-  return (
-    <Link
-      href={href}
-      className="
-        group
-        flex
-        items-center
-        gap-4
-        border-b
-        border-white/10
-        py-4
-        transition-all
-        duration-300
-      "
-    >
-      <span
-        className="
-          w-7
-          text-[9px]
-          tracking-[0.1em]
-          text-white/25
-          transition-colors
-          duration-300
-          group-hover:text-[#C9282D]
-        "
-      >
-        {number}
-      </span>
-
-      <span
-        className="
-          text-lg
-          font-medium
-          tracking-[-0.025em]
-          text-white/65
-          transition-all
-          duration-300
-          group-hover:translate-x-2
-          group-hover:text-white
-          sm:text-xl
-        "
-      >
-        {label}
-      </span>
-
-      <ArrowUpRight
-        size={15}
-        className="
-          ml-auto
-          -translate-x-2
-          opacity-0
-          text-[#C9282D]
-          transition-all
-          duration-300
-          group-hover:translate-x-0
-          group-hover:opacity-100
-        "
-      />
-    </Link>
-  );
-}
-
-/* =========================================================
-   SOCIAL BUTTON
-========================================================= */
-
-function SocialButton({ href, label, children }) {
-  return (
-    <a
-      href={href}
-      aria-label={label}
-      className="
-        flex
-        h-8
-        w-8
-        items-center
-        justify-center
-        rounded-full
-        border
-        border-black/10
-        text-black/45
-        transition-all
-        duration-300
-        hover:border-[#C9282D]
-        hover:bg-[#C9282D]
-        hover:text-white
-      "
-    >
-      {children}
-    </a>
   );
 }

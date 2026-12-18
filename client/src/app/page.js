@@ -14,8 +14,6 @@ export default function Home() {
       {/* Top Navbar */}
       <Navbar />
 
-      {/* Background Gradient Waves */}
-
       {/* hero */}
       <Hero />
 

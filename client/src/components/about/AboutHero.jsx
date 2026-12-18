@@ -6,7 +6,11 @@ import GradientWaves from "@/components/backgrounds/GradientWaves";
 
 export default function AboutHero() {
   return (
-    <section className="relative min-h-screen w-full flex flex-col items-center justify-center text-center px-6 overflow-hidden select-none bg-white">
+    <section
+      /* Added pt-28 lg:pt-32 pb-12 here to clear the navbar naturally, just like the main Hero */
+      className="relative min-h-screen w-full flex flex-col items-center justify-center text-center px-6 pt-28 pb-12 lg:pt-32 overflow-hidden select-none bg-white"
+      style={{ fontFamily: "var(--font-poppins), sans-serif" }}
+    >
       <div className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden flex items-center justify-center">
         <div className="w-full h-full scale-x-[1.45] scale-y-[1.1] origin-center">
           <GradientWaves
@@ -30,35 +34,24 @@ export default function AboutHero() {
         </div>
       </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center pt-28 pb-16">
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-neutral-200 text-neutral-800 text-xs sm:text-sm font-semibold tracking-wide shadow-sm mb-7 backdrop-blur-md"
-        >
-          <Sparkles className="w-4 h-4 text-[#df2027]" />
-          <span>The ATRIBS Story</span>
-        </motion.div>
+      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-neutral-500">
+          The ATRIBS Story
+        </p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="flex flex-col items-center gap-2 sm:gap-4"
+          className="flex flex-col items-center"
         >
-          <span
-            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-[-0.04em] text-neutral-950 leading-tight drop-shadow-sm"
-            style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
-          >
-            Engineering
+          {/* Scaled down from text-7xl to lg:text-[4rem] to fit the screen better */}
+          <span className="text-4xl sm:text-5xl lg:text-[4rem] font-bold tracking-tight text-neutral-950 leading-none drop-shadow-sm">
+            Architecting
           </span>
 
-          <span
-            className="text-4xl sm:text-6xl lg:text-7xl font-semibold italic text-[#df2027] leading-tight tracking-tight mt-1 sm:mt-2 drop-shadow-sm"
-            style={{ fontFamily: "var(--font-playfair), serif" }}
-          >
-            Digital Excellence.
+          <span className="text-4xl sm:text-5xl lg:text-[4rem] font-bold text-[#df2027] leading-none tracking-tight drop-shadow-sm">
+            Global Systems.
           </span>
         </motion.div>
 
@@ -66,8 +59,8 @@ export default function AboutHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.25 }}
-          className="mt-8 max-w-2xl text-base sm:text-lg lg:text-xl font-normal text-neutral-800 leading-relaxed text-balance px-4"
-          style={{ fontFamily: "var(--font-jakarta), sans-serif" }}
+          /* Tightened top margin from mt-8 to mt-6 */
+          className="mt-6 max-w-2xl text-base sm:text-lg lg:text-xl font-normal text-neutral-800 leading-relaxed text-balance px-4"
         >
           We construct high-frequency settlement rails, mission-critical
           government infrastructure, and deterministic IoT fabrics powering
@@ -78,11 +71,12 @@ export default function AboutHero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.35 }}
-          className="mt-9"
+          /* Tightened top margin from mt-9 to mt-7 */
+          className="mt-7"
         >
           <a
             href="#timeline"
-            className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#df2027] text-white text-sm font-semibold tracking-tight shadow-lg shadow-red-500/25 transition-all duration-300 hover:bg-[#b80d15] hover:scale-[1.03] active:scale-[0.98]"
+            className="group inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-black text-white text-sm font-semibold tracking-tight shadow-lg shadow-red-500/25 transition-all duration-300 hover:bg-[#b80d15] hover:scale-[1.03] active:scale-[0.98]"
           >
             <span>Explore Our Journey</span>
             <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
@@ -93,7 +87,8 @@ export default function AboutHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-6 flex items-center gap-4 text-[12px] font-medium text-neutral-500"
+          /* Tightened top margin from mt-6 to mt-5 */
+          className="mt-5 flex items-center gap-4 text-[12px] font-medium text-neutral-500"
         >
           <span>2004 — Present</span>
           <span>•</span>

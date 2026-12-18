@@ -105,16 +105,6 @@ const MILESTONES = [
   },
 ];
 
-/*
-=====================================================
-SCROLL TIMELINE (0 -> 1)
-=====================================================
-0.00 -> 0.22   book flies in
-0.22 -> 0.30   closed book, light sweeps the cover
-0.30 -> 0.38   cover opens, spread slides to center
-0.39 -> ~0.98  one milestone per page turn
-*/
-
 const ENTER_END = 0.22;
 const OPEN_START = 0.3;
 const OPEN_END = 0.38;
@@ -142,16 +132,9 @@ const tagLabel = (tag) => {
 
 function Logo({ className }) {
   return (
-    // eslint-disable-next-line @next/next/no-img-element
     <img src={LOGO_SRC} alt="ATRIBS" className={className} draggable={false} />
   );
 }
-
-/* =====================================================
-   ONE TURNING LEAF
-   Front (right page) = milestone text
-   Back  (left page)  = milestone photo
-===================================================== */
 
 function Leaf({ item, index, progress }) {
   const start = PAGE_START + index * PAGE_STEP;

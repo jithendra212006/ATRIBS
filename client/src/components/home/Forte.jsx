@@ -85,7 +85,7 @@ export default function Forte() {
                 04 Core Capabilities
               </p>
 
-              <h2 className="text-5xl font-black leading-[0.92] tracking-[-0.05em] text-neutral-950 sm:text-6xl">
+              <h2 className="text-4xl font-bold leading-tight tracking-[-0.03em] text-neutral-900 sm:text-5xl md:text-[3.5rem]">
                 What we
                 <br />
                 engineer
